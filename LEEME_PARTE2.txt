@@ -1,0 +1,10 @@
+1) Combina las carpetas con tu proyecto (igual que la vez anterior).
+   routes/web.php se REEMPLAZA completo.
+2) En config/auth.php cambia en 'providers' => 'users':
+       'model' => env('AUTH_MODEL', App\Models\Usuario::class),
+   (en Laravel 12 es esa línea; si dice App\Models\User::class, cámbiala a Usuario)
+3) Ejecuta:
+       php artisan db:seed --class=PermisosSeeder
+       php artisan route:clear
+       php artisan serve
+4) Ingresa en /login con  admin / password  (cámbiala luego desde Usuarios).

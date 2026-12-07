@@ -1,0 +1,8 @@
+En routes/web.php:
+1) ELIMINA la ruta '/' que trae Laravel (la de 'welcome').
+2) Agrega al FINAL del archivo:
+
+use App\Http\Controllers\DocumentoController;
+
+Route::redirect('/', '/documentos');
+Route::resource('documentos', DocumentoController::class)->only(['index','create','store','show','destroy']);
